@@ -5,7 +5,9 @@ export function normalize(raw = "") {
   return phone?.isValid() ? phone.number.slice(1) : null;
 }
 export const business = {
-  phone: normalize(process.env.NEXT_PUBLIC_WHATSAPP_NUMBER),
+  phone: normalize(
+    process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "+5493585715851",
+  ),
   location: "Despeñaderos, Córdoba",
   instagram: null as string | null,
   legal: null as string | null,

@@ -12,7 +12,7 @@ Use Node 24 and npm 11. Run `npm ci`, `npx playwright install chromium`, copy `.
 - Put approved photos in `public/images` and reference them with an absolute site path. Replace the generated chicken hero and sharing placeholder with an approved product shot. Confirm copy and claims before launch.
 - Only available and limited accept order inquiries. Set sold, closed or soon manually. No automatic stock changes. Rebuild after every change. Keep WhatsApp confirmation mandatory because customers can have stale pages open.
 - Edit FAQ, legal information, Instagram and showPlans in `src/data/business.ts`. Confirm delivery area and fees, cutoff, payment, vegetarian availability, allergens and nutrition methodology. Delivery and final total remain pending in chat.
-- Set NEXT_PUBLIC_WHATSAPP_NUMBER to the verified international number with country code. Invalid or missing values open a local notice. Set SITE_URL to the approved HTTPS origin. Keep ALLOW_INDEXING false until launch. Development and Vercel previews always block indexing.
+- The verified WhatsApp contact is configured as the source default. NEXT_PUBLIC_WHATSAPP_NUMBER can override it per environment. Invalid values open a local notice. Set SITE_URL to the approved HTTPS origin. Keep ALLOW_INDEXING false until launch. Development and Vercel previews always block indexing.
 - NEXT_PUBLIC_ANALYTICS defaults off. When true, listen for the browser event `fuel` and read detail.event and detail.properties. No provider, cookies or message text. Review consent before attaching any exporter. Reconcile inquiries against manually confirmed sales.
 
 ## Checks
