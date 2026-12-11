@@ -12,6 +12,7 @@ export const business = {
   instagram: null as string | null,
   legal: null as string | null,
   showPlans: false,
+  showDemoMenuPublicly: true,
 };
 export const site = process.env.SITE_URL
   ? new URL(process.env.SITE_URL).origin

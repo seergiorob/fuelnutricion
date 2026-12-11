@@ -4,11 +4,11 @@ Static Next.js App Router storefront for a single weekly lunch menu and manual W
 
 ## Local setup
 
-Use Node 24 and npm 11. Run `npm ci`, `npx playwright install chromium`, copy `.env.example` to `.env.local`, then run `npm run dev`. Visit http://localhost:3000. Configuration is optional for preview. The five illustrative dishes cover December 14–18, 2026. Update the dates together to exercise a different week. Past days close automatically. Demo order buttons explain why sending is blocked.
+Use Node 24 and npm 11. Run `npm ci`, `npx playwright install chromium`, copy `.env.example` to `.env.local`, then run `npm run dev`. Visit http://localhost:3000. Configuration is optional for preview. The public preview displays five illustrative dishes dated December 14–18, 2026. Their photos, prices, availability and macros are examples. Update the dates together to exercise a different week. Past days close automatically. Demo order buttons explain why sending is blocked.
 
 ## Publishing data
 
-- In `src/data/menu.ts`, replace the empty fallback array in `live` with approved DailyMenu records. Keep the development-only test override. Each entry requires a local YYYY-MM-DD date and a meal matching `src/lib/domain.ts`. Use one Monday–Friday week, no duplicates. Missing days display an empty state. Use null for unverified nutrition fields, price, weight and allergens. Set isDemo to false only for verified meals. Production strips demo records. Never relabel sample data for launch.
+- In `src/data/menu.ts`, replace the empty fallback array in `live` with approved DailyMenu records. Keep the development-only test override. Each entry requires a local YYYY-MM-DD date and a meal matching `src/lib/domain.ts`. Use one Monday–Friday week, no duplicates. Missing days display an empty state. Use null for unverified nutrition fields, price, weight and allergens. Set isDemo to false only for verified meals. The public demo preview is controlled by `showDemoMenuPublicly` in `src/data/business.ts`. Turn it off after adding verified meals.
 - Put approved photos in `public/images` and reference them with an absolute site path. Replace the generated chicken hero and sharing placeholder with an approved product shot. Confirm copy and claims before launch.
 - Only available and limited accept order inquiries. Set sold, closed or soon manually. No automatic stock changes. Rebuild after every change. Keep WhatsApp confirmation mandatory because customers can have stale pages open.
 - Edit FAQ, legal information, Instagram and showPlans in `src/data/business.ts`. Confirm delivery area and fees, cutoff, payment, vegetarian availability, allergens and nutrition methodology. Delivery and final total remain pending in chat.

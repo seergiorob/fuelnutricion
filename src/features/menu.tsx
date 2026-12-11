@@ -207,8 +207,8 @@ export function WeeklyMenu({
               <>
                 {meal.isDemo && (
                   <p className="demo">
-                    Demostración · Plato, foto, precio y valores nutricionales
-                    de ejemplo. Pedidos deshabilitados.
+                    Plato, foto, macros, precio y disponibilidad ilustrativos.
+                    Los pedidos todavía no están habilitados.
                   </p>
                 )}
                 <Dish key={date} {...{ meal, date, phone, now }} />

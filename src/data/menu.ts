@@ -1,3 +1,4 @@
+import { business } from "./business";
 import { publish, type DailyMenu, type Meal } from "../lib/domain";
 const live: DailyMenu[] =
   process.env.NODE_ENV === "development" && process.env.TEST_MENU
@@ -96,5 +97,6 @@ export const examples = [
 ];
 export const menu = publish(
   live.length ? live : examples,
-  process.env.NODE_ENV === "production",
+  process.env.NODE_ENV === "production" &&
+    !business.showDemoMenuPublicly,
 );
